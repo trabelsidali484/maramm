@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24191d"><title>A little confession for Maram</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Arial,sans-serif;background:#171216;color:#fff}
+.stage{height:100%;display:grid;place-items:center}.story{position:relative;width:min(100vw,430px);height:min(100dvh,932px,177.78vw);aspect-ratio:9/16;overflow:hidden;background:#f3e8df;color:#54383d;isolation:isolate;box-shadow:0 20px 70px #0008}
+@media(min-width:600px){.story{border-radius:18px}}
+.bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 18%,#fff8ee,transparent 35%),radial-gradient(ellipse at 90% 82%,#dfb9ad,transparent 38%),linear-gradient(145deg,#f7eee7,#ead8d0 55%,#f6e9e0)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.progress{position:absolute;top:13px;left:12px;right:12px;display:flex;gap:4px;z-index:5}.bar{height:2.5px;background:#7d626455;flex:1;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#74434c;border-radius:9px}.bar.done span{width:100%}
+.top{position:absolute;top:27px;left:17px;right:17px;display:flex;align-items:center;justify-content:space-between;z-index:5;color:#76545a;font-size:12px}.profile{display:flex;align-items:center;gap:9px;font-weight:600}.avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;border:1px solid #a87c7d;background:#f9eee8;color:#8b5360;font-family:Georgia,serif}.time{opacity:.75;font-size:11px}
+.content{position:absolute;inset:75px 27px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a6e70;margin-bottom:22px}
+h1{font-family:Georgia,serif;font-size:clamp(37px,10vw,54px);font-weight:400;line-height:1.08;color:#713f4b;margin:0 0 18px}.message{font-family:Georgia,serif;font-size:clamp(23px,6vw,31px);line-height:1.38;color:#5b4245;max-width:340px}.sub{font-size:12px;letter-spacing:.13em;color:#9d7773;margin-top:26px}.ornament{font-size:25px;color:#b77d82;margin:18px 0}.closing{font-size:clamp(35px,10vw,48px);color:#793d4b;font-family:Georgia,serif;font-style:italic;line-height:1.18}
+.bottom{position:absolute;bottom:27px;left:22px;right:22px;text-align:center;color:#9d7773;font-family:Georgia,serif;font-style:italic;font-size:15px}.tap{position:absolute;top:65px;bottom:65px;width:30%;z-index:4;border:0;background:transparent;cursor:pointer}.tap.prev{left:0}.tap.next{right:0;width:70%}.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#916c70;font-size:9px;letter-spacing:.13em;text-transform:uppercase;opacity:.7}
+.restart{display:none;position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:6;border:1px solid #a8787d;background:#fff7f0;color:#76424d;padding:10px 18px;border-radius:30px;font-size:11px;letter-spacing:.1em;cursor:pointer}.story.last .restart{display:block}.story.last .bottom{bottom:105px}
+@media(max-height:650px){.content{inset:67px 20px 70px}.message{font-size:clamp(20px,5vw,26px)}.bottom{bottom:18px}}
+</style></head><body><div class="stage"><main class="story" id="story" aria-label="Instagram-style story">
+<div class="bg"></div><div class="grain"></div><div class="progress" id="progress"></div>
+<div class="top"><div class="profile"><div class="avatar">M</div><span>For Maram</span></div><span class="time">a little confession ♡</span></div>
+<section class="content" id="content" aria-live="polite"></section><div class="bottom" id="bottom">tap to continue ♡</div>
+<button class="restart" onclick="restart()">Watch again ↻</button><button class="tap prev" aria-label="Previous story" onclick="previous()"></button><button class="tap next" aria-label="Next story" onclick="next()"></button>
+<div class="hint">tap right · next &nbsp;&nbsp; tap left · previous</div></main></div>
+<script>
+const stories=[
+{e:"a little something for you",t:"Maram…",m:"There's something I've been wanting to tell you.",f:"♡"},
+{e:"I don't know when it happened",t:"But somehow…",m:"Ever since the day I met you, I haven't been able to get you out of my mind.",f:"and I don't think it's just a coincidence"},
+{e:"it's the little things",t:"Your eyes.",m:"Your hair. The way you look. Your voice… Even the little things you probably don't notice about yourself.",f:"I remember them all."},
+{e:"I've honestly tried",t:"To move on…",m:"To act like it's nothing. To tell myself not to think about it. But somehow, you keep finding your way back into my thoughts.",f:"every single time ♡"},
+{e:"maybe you don't realize",t:"The effect you have…",m:"You caught my attention so effortlessly, and became someone I think about without even trying.",f:"that's pretty special"},
+{e:"and there's one thing",t:"I want you to know…",m:"I'm not looking for someone better than you. I'm not looking for someone less than you.",f:"because this isn't a comparison"},
+{e:"please remember this",t:"",m:"I'm not looking for someone better. Someone less. Someone else.",f:"I'm looking for",last:"YOU."},
+{e:"that's all I wanted to say",t:"Just you, Maram.",m:"No comparisons. No alternatives. No replacements. Just you.",f:"Some people leave an impression. You became one I couldn't forget. ♡"}
+];
+let i=0;const content=document.getElementById('content'),progress=document.getElementById('progress'),story=document.getElementById('story');
+function render(){const s=stories[i];progress.innerHTML=stories.map((_,n)=>`<div class="bar ${n<i?'done':''}"><span></span></div>`).join('');
+let x=`<div class="eyebrow">${s.e}</div>`;if(s.last)x+=`<div class="message">${s.m}</div><div class="ornament">♡ &nbsp; ✧ &nbsp; ♡</div><div class="closing">${s.last}</div>`;else x+=`<h1>${s.t}</h1><div class="ornament">✧</div><div class="message">${s.m}</div>`;x+=`<div class="sub">${s.f}</div>`;content.innerHTML=x;story.classList.toggle('last',i===stories.length-1);document.getElementById('bottom').textContent=i===stories.length-1?'the end… but not the feeling ♡':'tap to continue  ·  '+(i+1)+' / '+stories.length}
+function next(){if(i<stories.length-1){i++;render()}}function previous(){if(i>0){i--;render()}}function restart(){i=0;render()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}if(e.key==='ArrowLeft')previous()});
+let sx=0;story.addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});story.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>55)dx<0?next():previous()},{passive:true});render();
+</script></body></html>
